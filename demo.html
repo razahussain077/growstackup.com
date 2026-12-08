@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07130f" />
+  <meta name="description" content="Try a live GrowStackUp AI conversation for a Dubai dental clinic, real-estate team or fit-out company." />
+  <title>Live AI Demo — GrowStackUp</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #07130f;
+      --panel: #0d1d17;
+      --panel-2: #10241c;
+      --line: rgba(213, 245, 226, .1);
+      --text: #f2fbf5;
+      --muted: #9bb3a5;
+      --green: #20c77a;
+      --green-2: #0d9b5a;
+      --user: #075b3b;
+      --ai: #142820;
+      --shadow: 0 28px 90px rgba(0, 0, 0, .38);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--page); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 24px;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 10% 0%, rgba(24, 130, 81, .18), transparent 38%),
+        radial-gradient(ellipse at 95% 95%, rgba(16, 99, 69, .15), transparent 34%),
+        var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input, select, textarea { font: inherit; }
+    button, a, select { -webkit-tap-highlight-color: transparent; }
+    .page { width: min(100%, 1040px); margin: 0 auto; }
+    .sitebar {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      margin: 0 auto 18px; padding: 0 2px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+      color: #04140c; background: linear-gradient(145deg, #5cf0a5, #14b86d); font-size: 17px; font-weight: 900;
+      box-shadow: 0 8px 24px rgba(32, 199, 122, .18);
+    }
+    .brand-name { font-size: 15px; font-weight: 800; letter-spacing: -.04em; }
+    .brand-sub { margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .site-note { color: #87a696; font-size: 12px; }
+    .shell {
+      overflow: hidden; display: flex; flex-direction: column; min-height: min(780px, calc(100svh - 112px));
+      border: 1px solid rgba(178, 228, 198, .14); border-radius: 24px; background: rgba(10, 25, 19, .93);
+      box-shadow: var(--shadow); backdrop-filter: blur(18px);
+    }
+    .topbar { padding: 19px 22px 16px; border-bottom: 1px solid var(--line); background: rgba(15, 34, 25, .94); }
+    .toprow { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .agent { min-width: 0; display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      display: grid; flex: 0 0 auto; place-items: center; width: 43px; height: 43px; border: 1px solid rgba(87, 235, 153, .24);
+      border-radius: 15px; color: #8ff0b7; background: rgba(32, 199, 122, .1); font-size: 14px; font-weight: 850;
+    }
+    .agent-name { overflow: hidden; color: var(--text); font-size: 15px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+    .agent-status { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: #8eaa9a; font-size: 11px; }
+    .online { width: 7px; height: 7px; border-radius: 50%; background: #39d98a; box-shadow: 0 0 0 4px rgba(57, 217, 138, .1); }
+    .demo-tag { flex: 0 0 auto; padding: 7px 10px; border: 1px solid rgba(32, 199, 122, .22); border-radius: 999px; color: #79e8a9; background: rgba(32, 199, 122, .08); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .controls {
+      display: grid; grid-template-columns: minmax(180px, .8fr) minmax(180px, 1fr) auto; gap: 9px; margin-top: 17px;
+    }
+    .field { min-width: 0; }
+    .field label { display: block; margin: 0 0 6px 2px; color: #95ad9e; font-size: 10px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .field select, .field input {
+      display: block; width: 100%; height: 42px; outline: none; border: 1px solid rgba(195, 230, 207, .13); border-radius: 11px;
+      padding: 0 12px; color: #eaf8ef; background: #0a1a13; font-size: 13px;
+    }
+    .field select:focus, .field input:focus, .composer textarea:focus { border-color: rgba(55, 220, 135, .62); box-shadow: 0 0 0 3px rgba(32, 199, 122, .1); }
+    .apply-btn {
+      align-self: end; height: 42px; padding: 0 15px; border: 1px solid rgba(32, 199, 122, .3); border-radius: 11px;
+      color: #9af3bd; background: rgba(32, 199, 122, .1); cursor: pointer; font-size: 12px; font-weight: 800;
+    }
+    .apply-btn:hover { background: rgba(32, 199, 122, .17); }
+    .chat {
+      display: flex; flex: 1 1 auto; flex-direction: column; min-height: 380px; padding: 22px clamp(14px, 4vw, 42px) 16px;
+      background-color: #0a1912;
+      background-image: radial-gradient(rgba(179, 230, 195, .04) .8px, transparent .8px);
+      background-size: 19px 19px;
+    }
+    .chat-intro { align-self: center; max-width: 410px; margin: 2px auto 18px; padding: 9px 13px; border: 1px solid rgba(190, 226, 202, .08); border-radius: 10px; color: #9bb3a5; background: rgba(17, 40, 28, .8); font-size: 11px; line-height: 1.5; text-align: center; }
+    .messages { display: flex; flex: 1 1 auto; flex-direction: column; gap: 12px; overflow-y: auto; min-height: 240px; max-height: 440px; padding: 0 3px 7px; scroll-behavior: smooth; scrollbar-color: #294638 transparent; scrollbar-width: thin; }
+    .message-row { display: flex; width: 100%; }
+    .message-row.user { justify-content: flex-end; }
+    .message-row.assistant { justify-content: flex-start; }
+    .bubble {
+      max-width: min(78%, 590px); padding: 11px 13px 8px; border: 1px solid rgba(195, 230, 207, .07); border-radius: 15px;
+      color: #edf8f0; background: var(--ai); box-shadow: 0 4px 12px rgba(0, 0, 0, .1); overflow-wrap: anywhere;
+      font-size: 13px; line-height: 1.6; white-space: pre-wrap;
+    }
+    .user .bubble { border-color: rgba(72, 220, 143, .12); border-top-right-radius: 5px; background: var(--user); }
+    .assistant .bubble { border-top-left-radius: 5px; }
+    .bubble a { color: #7fe7aa; text-decoration: underline; text-decoration-color: rgba(127, 231, 170, .45); text-underline-offset: 3px; }
+    .bubble a:hover { color: #b0ffd0; }
+    .time { display: block; margin-top: 5px; color: rgba(210, 235, 218, .48); font-size: 9px; line-height: 1; text-align: right; }
+    .typing-row { display: flex; justify-content: flex-start; }
+    .typing-bubble { display: inline-flex; align-items: center; gap: 5px; min-height: 37px; padding: 0 13px; border-radius: 14px; border-top-left-radius: 5px; background: var(--ai); }
+    .typing-bubble span { width: 5px; height: 5px; border-radius: 50%; background: #82cda0; animation: pulse 1.15s infinite ease-in-out; }
+    .typing-bubble span:nth-child(2) { animation-delay: .15s; }
+    .typing-bubble span:nth-child(3) { animation-delay: .3s; }
+    @keyframes pulse { 0%, 60%, 100% { transform: translateY(0); opacity: .42; } 30% { transform: translateY(-4px); opacity: 1; } }
+    .quick-area { padding: 14px 0 11px; border-top: 1px solid rgba(195, 230, 207, .07); }
+    .quick-title { margin: 0 0 9px 2px; color: #86a292; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .quick-groups { display: flex; flex-wrap: wrap; gap: 7px; }
+    .quick-btn {
+      max-width: 100%; min-height: 35px; padding: 7px 11px; border: 1px solid rgba(132, 199, 155, .16); border-radius: 999px;
+      color: #c6e4d0; background: rgba(17, 42, 29, .82); cursor: pointer; font-size: 11px; line-height: 1.35; text-align: start;
+    }
+    .quick-btn:hover { border-color: rgba(74, 224, 142, .45); color: #ecfff2; background: rgba(20, 65, 41, .85); }
+    .composer-wrap { padding: 0 0 2px; }
+    .composer { display: flex; align-items: flex-end; gap: 10px; padding: 8px 8px 8px 13px; border: 1px solid rgba(181, 225, 195, .14); border-radius: 15px; background: #0b1c14; }
+    .composer textarea {
+      display: block; flex: 1; min-width: 0; max-height: 112px; min-height: 40px; resize: vertical; padding: 10px 0 7px;
+      outline: none; border: 1px solid transparent; border-radius: 8px; color: #f2fbf5; background: transparent; font-size: 13px; line-height: 1.5;
+    }
+    .composer textarea::placeholder { color: #708c7a; }
+    .send-btn {
+      display: grid; flex: 0 0 auto; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 12px;
+      color: #03160c; background: linear-gradient(140deg, #57e99b, #1cbd72); cursor: pointer; box-shadow: 0 5px 18px rgba(32, 199, 122, .18);
+    }
+    .send-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .send-btn svg { width: 19px; height: 19px; }
+    .composer-hint { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 3px 0; color: #759080; font-size: 10px; }
+    .bottom-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 22px; border-top: 1px solid var(--line); background: rgba(9, 24, 17, .95); }
+    .cta-copy strong { display: block; color: #e8f7ed; font-size: 12px; }
+    .cta-copy span { display: block; margin-top: 3px; color: #849e8e; font-size: 10px; }
+    .cta-btn {
+      display: inline-flex; min-height: 41px; align-items: center; justify-content: center; gap: 9px; padding: 0 15px; border: 1px solid rgba(91, 239, 160, .26);
+      border-radius: 11px; color: #052013; background: linear-gradient(135deg, #67efaa, #27c77c); font-size: 12px; font-weight: 850; text-decoration: none;
+      box-shadow: 0 7px 23px rgba(32, 199, 122, .13); transition: transform .15s ease, filter .15s ease;
+    }
+    .cta-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .footer-note { margin: 12px 4px 0; color: #678071; font-size: 10px; line-height: 1.5; text-align: center; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 680px) {
+      body { padding: 12px; }
+      .sitebar { margin-bottom: 12px; }
+      .site-note { display: none; }
+      .shell { min-height: calc(100svh - 74px); border-radius: 19px; }
+      .topbar { padding: 15px 14px 13px; }
+      .toprow { gap: 8px; }
+      .avatar { width: 39px; height: 39px; border-radius: 13px; }
+      .agent-name { max-width: 50vw; font-size: 13px; }
+      .demo-tag { padding: 6px 8px; font-size: 9px; }
+      .controls { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 13px; }
+      .field select, .field input { height: 41px; padding: 0 9px; font-size: 12px; }
+      .apply-btn { grid-column: 1 / -1; width: 100%; height: 38px; }
+      .chat { min-height: 340px; padding: 16px 11px 12px; }
+      .chat-intro { margin-bottom: 14px; font-size: 10px; }
+      .messages { min-height: 210px; max-height: none; }
+      .bubble { max-width: 88%; padding: 10px 11px 8px; font-size: 12.5px; }
+      .quick-area { padding-top: 12px; }
+      .quick-groups { gap: 6px; }
+      .quick-btn { min-height: 34px; font-size: 10.5px; }
+      .composer { gap: 7px; padding: 6px 6px 6px 10px; }
+      .composer textarea { font-size: 13px; }
+      .send-btn { width: 40px; height: 40px; }
+      .bottom-cta { padding: 13px 14px; }
+      .cta-copy { flex: 1 1 150px; }
+      .cta-btn { flex: 1 1 100%; }
+      .composer-hint { font-size: 9px; }
+    }
+    @media (max-width: 390px) {
+      body { padding: 8px; }
+      .brand-name { font-size: 14px; }
+      .controls { grid-template-columns: 1fr; }
+      .apply-btn { grid-column: auto; }
+      .demo-tag { font-size: 8px; letter-spacing: .06em; }
+      .quick-btn { width: 100%; border-radius: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="sitebar">
+      <a class="brand" href="/" aria-label="GrowStackUp home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span><span class="brand-name">GrowStackUp</span><span class="brand-sub">AI conversation demo</span></span>
+      </a>
+      <span class="site-note">A live preview of an industry-trained AI front desk</span>
+    </header>
+
+    <main class="shell" aria-label="Live AI chat demonstration">
+      <section class="topbar">
+        <div class="toprow">
+          <div class="agent">
+            <div class="avatar" aria-hidden="true">AI</div>
+            <div>
+              <div class="agent-name" id="agentName">GrowStackUp Demo</div>
+              <div class="agent-status"><span class="online"></span><span>AI assistant · Ready to chat</span></div>
+            </div>
+          </div>
+          <span class="demo-tag">Live demo</span>
+        </div>
+
+        <div class="controls" aria-label="Customize the demo">
+          <div class="field">
+            <label for="industry">Industry</label>
+            <select id="industry" name="industry">
+              <option value="dental">Dental Clinic</option>
+              <option value="real-estate">Real Estate</option>
+              <option value="fit-out">Fit-Out</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="companyName">Company name <span style="font-weight:500;letter-spacing:0;text-transform:none">(optional)</span></label>
+            <input id="companyName" name="companyName" type="text" maxlength="80" placeholder="e.g. Marina Dental Centre" autocomplete="organization" />
+          </div>
+          <button class="apply-btn" id="applySettings" type="button">Apply to demo</button>
+        </div>
+      </section>
+
+      <section class="chat" aria-label="Chat conversation">
+        <div class="chat-intro">This is a sample live conversation. Try a prompt below in English or Arabic.</div>
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+
+        <div class="quick-area">
+          <div class="quick-title">Try a sample message</div>
+          <div class="quick-groups" id="quickPrompts"></div>
+        </div>
+
+        <div class="composer-wrap">
+          <form class="composer" id="chatForm">
+            <label class="sr-only" for="messageInput">Type a message</label>
+            <textarea id="messageInput" rows="1" maxlength="1500" placeholder="Message the AI assistant…" required></textarea>
+            <button class="send-btn" id="sendButton" type="submit" aria-label="Send message">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12 20 4.5l-4.8 15-3.1-6.3L4.5 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m12.1 13.2 4.2-4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </form>
+          <div class="composer-hint"><span>Press Enter to send · Shift + Enter for a new line</span><span id="statusText">Replies powered by Gemini</span></div>
+        </div>
+      </section>
+
+      <footer class="bottom-cta">
+        <div class="cta-copy"><strong>Want to see this working for your business?</strong><span>Book a 15-minute consultation with GrowStackUp.</span></div>
+        <a class="cta-btn" href="https://cal.com/growstackup/15-min-ai-demo-consultation" target="_blank" rel="noopener noreferrer">Book a 15-Min AI Demo <span aria-hidden="true">↗</span></a>
+      </footer>
+    </main>
+    <p class="footer-note">Demo conversations are AI-generated examples and should not be treated as confirmed prices, availability, advice or bookings.</p>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const API_URL = window.location.origin + "/api/demo";
+      const BOOKING_URL = "https://cal.com/growstackup/15-min-ai-demo-consultation";
+      const INDUSTRY_COPY = {
+        dental: {
+          name: "Dental Clinic",
+          greeting: "Hi there 👋 Welcome! I can help with treatments like veneers, aligners, whitening and implants. What are you looking to improve?",
+          prompts: [
+            { text: "How much for veneers?", lang: "en" },
+            { text: "I’m interested in Invisalign. Where do we start?", lang: "en" },
+            { text: "كم سعر الفينير؟", lang: "ar" },
+            { text: "أرغب في تقويم الأسنان الشفاف، كيف أبدأ؟", lang: "ar" }
+          ]
+        },
+        "real-estate": {
+          name: "Real Estate",
+          greeting: "Hello! 👋 Are you looking to buy, rent or invest in Dubai? I can help narrow down the right options. Which area are you considering?",
+          prompts: [
+            { text: "I’m looking for a 2-bedroom in Dubai Marina.", lang: "en" },
+            { text: "I want to invest in a Dubai apartment. Where should I start?", lang: "en" },
+            { text: "كم سعر شقة غرفتين في دبي مارينا؟", lang: "ar" },
+            { text: "أبحث عن عقار للاستثمار في دبي، من أين أبدأ؟", lang: "ar" }
+          ]
+        },
+        "fit-out": {
+          name: "Fit-Out",
+          greeting: "Hi! 👋 Thanks for reaching out. Is your project residential or commercial, and what kind of space are you planning to fit out?",
+          prompts: [
+            { text: "I need a quote for a 1,500 sq ft office fit-out.", lang: "en" },
+            { text: "Can you help with a villa renovation in Dubai?", lang: "en" },
+            { text: "أحتاج إلى عرض سعر لتجهيز مكتب بمساحة ١٥٠٠ قدم مربع.", lang: "ar" },
+            { text: "أرغب في تجديد فيلا في دبي، هل يمكنكم المساعدة؟", lang: "ar" }
+          ]
+        }
+      };
+
+      const industrySelect = document.getElementById("industry");
+      const companyInput = document.getElementById("companyName");
+      const applyButton = document.getElementById("applySettings");
+      const agentName = document.getElementById("agentName");
+      const messagesElement = document.getElementById("messages");
+      const quickPromptsElement = document.getElementById("quickPrompts");
+      const chatForm = document.getElementById("chatForm");
+      const messageInput = document.getElementById("messageInput");
+      const sendButton = document.getElementById("sendButton");
+      const statusText = document.getElementById("statusText");
+
+      let messages = [];
+      let isSending = false;
+      let typingElement = null;
+
+      function getCompanyName() {
+        return companyInput.value.trim().slice(0, 80) || "GrowStackUp Demo";
+      }
+
+      function nowTime() {
+        return new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(new Date());
+      }
+
+      function isArabic(text) {
+        return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(text);
+      }
+
+      function appendTextWithBookingLink(container, text) {
+        const urlPattern = /https:\/\/cal\.com\/growstackup\/15-min-ai-demo-consultation/g;
+        let lastIndex = 0;
+        let match;
+        while ((match = urlPattern.exec(text)) !== null) {
+          if (match.index > lastIndex) container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+          const link = document.createElement("a");
+          link.href = BOOKING_URL;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = match[0];
+          container.appendChild(link);
+          lastIndex = match.index + match[0].length;
+        }
+        if (lastIndex < text.length) container.appendChild(document.createTextNode(text.slice(lastIndex)));
+      }
+
+      function renderMessage(message) {
+        const row = document.createElement("div");
+        row.className = "message-row " + message.role;
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.dir = isArabic(message.content) ? "rtl" : "auto";
+        appendTextWithBookingLink(bubble, message.content);
+        const time = document.createElement("span");
+        time.className = "time";
+        time.textContent = message.time || nowTime();
+        bubble.appendChild(time);
+        row.appendChild(bubble);
+        messagesElement.appendChild(row);
+        messagesElement.scrollTop = messagesElement.scrollHeight;
+      }
+
+      function addMessage(role, content) {
+        const message = { role, content, time: nowTime() };
+        messages.push({ role, content });
+        renderMessage(message);
+        return message;
+      }
+
+      function showTyping() {
+        typingElement = document.createElement("div");
+        typingElement.className = "typing-row";
+        typingElement.setAttribute("aria-label", "AI is typing");
+        const bubble = document.createElement("div");
+        bubble.className = "typing-bubble";
+        bubble.innerHTML = "<span></span><span></span><span></span>";
+        typingElement.appendChild(bubble);
+        messagesElement.appendChild(typingElement);
+        messagesElement.scrollTop = messagesElement.scrollHeight;
+      }
+
+      function hideTyping() {
+        if (typingElement) typingElement.remove();
+        typingElement = null;
+      }
+
+      function renderQuickPrompts() {
+        quickPromptsElement.replaceChildren();
+        const prompts = INDUSTRY_COPY[industrySelect.value].prompts;
+        prompts.forEach((prompt) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "quick-btn";
+          button.textContent = prompt.text;
+          button.dir = prompt.lang === "ar" ? "rtl" : "ltr";
+          button.addEventListener("click", () => sendMessage(prompt.text));
+          quickPromptsElement.appendChild(button);
+        });
+      }
+
+      function resetConversation() {
+        const company = getCompanyName();
+        const profile = INDUSTRY_COPY[industrySelect.value];
+        agentName.textContent = company;
+        messages = [];
+        messagesElement.replaceChildren();
+        hideTyping();
+        addMessage("assistant", profile.greeting);
+        renderQuickPrompts();
+        statusText.textContent = "Replies powered by Gemini";
+      }
+
+      async function sendMessage(rawText) {
+        const text = String(rawText || "").trim();
+        if (!text || isSending) return;
+        if (text.length > 1500) {
+          statusText.textContent = "Please keep each message under 1,500 characters.";
+          return;
+        }
+
+        addMessage("user", text);
+        messageInput.value = "";
+        messageInput.style.height = "auto";
+        isSending = true;
+        sendButton.disabled = true;
+        applyButton.disabled = true;
+        industrySelect.disabled = true;
+        statusText.textContent = "Assistant is replying…";
+        showTyping();
+
+        try {
+          const response = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              messages: messages.slice(-20),
+              industry: industrySelect.value,
+              companyName: getCompanyName()
+            })
+          });
+          const payload = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(payload.error || "The assistant could not reply. Please try again.");
+          if (typeof payload.reply !== "string" || !payload.reply.trim()) throw new Error("The assistant returned an empty reply. Please try again.");
+          hideTyping();
+          addMessage("assistant", payload.reply.trim());
+          statusText.textContent = "Replies powered by Gemini";
+        } catch (error) {
+          hideTyping();
+          addMessage("assistant", error.message || "Sorry, the demo is temporarily unavailable. Please try again.");
+          statusText.textContent = "Connection issue — please try again";
+        } finally {
+          isSending = false;
+          sendButton.disabled = false;
+          applyButton.disabled = false;
+          industrySelect.disabled = false;
+          messageInput.focus({ preventScroll: true });
+        }
+      }
+
+      chatForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        sendMessage(messageInput.value);
+      });
+
+      messageInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.shiftKey) {
+          event.preventDefault();
+          chatForm.requestSubmit();
+        }
+      });
+
+      messageInput.addEventListener("input", () => {
+        messageInput.style.height = "auto";
+        messageInput.style.height = Math.min(messageInput.scrollHeight, 112) + "px";
+      });
+
+      industrySelect.addEventListener("change", () => {
+        resetConversation();
+      });
+
+      applyButton.addEventListener("click", () => {
+        if (isSending) return;
+        resetConversation();
+        statusText.textContent = "Demo updated for " + getCompanyName();
+      });
+
+      companyInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          applyButton.click();
+        }
+      });
+
+      resetConversation();
+    })();
+  </script>
+</body>
+</html>
