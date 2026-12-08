@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#07130f" />
-  <meta name="description" content="Try a live GrowStackUp AI conversation for a Dubai dental clinic, real-estate team or fit-out company." />
+  <meta name="description" content="Try a live GrowStackUp conversation for logistics, clinics and B2B service teams." />
   <title>Live AI Demo — GrowStackUp</title>
   <style>
     :root {
@@ -210,14 +210,14 @@
           <div class="field">
             <label for="industry">Industry</label>
             <select id="industry" name="industry">
-              <option value="dental">Dental Clinic</option>
-              <option value="real-estate">Real Estate</option>
-              <option value="fit-out">Fit-Out</option>
+              <option value="clinic">Clinic</option>
+              <option value="logistics">Logistics &amp; Freight</option>
+              <option value="b2b">Agency &amp; B2B Services</option>
             </select>
           </div>
           <div class="field">
             <label for="companyName">Company name <span style="font-weight:500;letter-spacing:0;text-transform:none">(optional)</span></label>
-            <input id="companyName" name="companyName" type="text" maxlength="80" placeholder="e.g. Marina Dental Centre" autocomplete="organization" />
+            <input id="companyName" name="companyName" type="text" maxlength="80" placeholder="e.g. Northstar Dental" autocomplete="organization" />
           </div>
           <button class="apply-btn" id="applySettings" type="button">Apply to demo</button>
         </div>
@@ -269,24 +269,24 @@
             { text: "أرغب في تقويم الأسنان الشفاف، كيف أبدأ؟", lang: "ar" }
           ]
         },
-        "real-estate": {
-          name: "Real Estate",
-          greeting: "Hello! 👋 Are you looking to buy, rent or invest in Dubai? I can help narrow down the right options. Which area are you considering?",
+        "logistics": {
+          name: "Logistics & Freight",
+          greeting: "Hi there. Are you looking for freight, shipment coordination or a quote? What do you need to move?",
           prompts: [
-            { text: "I’m looking for a 2-bedroom in Dubai Marina.", lang: "en" },
-            { text: "I want to invest in a Dubai apartment. Where should I start?", lang: "en" },
-            { text: "كم سعر شقة غرفتين في دبي مارينا؟", lang: "ar" },
-            { text: "أبحث عن عقار للاستثمار في دبي، من أين أبدأ؟", lang: "ar" }
+            { text: "I need a freight quote for 2 pallets.", lang: "en" },
+            { text: "Can you coordinate a shipment for next week?", lang: "en" },
+            { text: "أحتاج إلى عرض سعر لشحنة من منصتين.", lang: "ar" },
+            { text: "هل يمكنكم ترتيب شحنة خلال الأسبوع المقبل؟", lang: "ar" }
           ]
         },
-        "fit-out": {
-          name: "Fit-Out",
-          greeting: "Hi! 👋 Thanks for reaching out. Is your project residential or commercial, and what kind of space are you planning to fit out?",
+        "b2b": {
+          name: "Agency & B2B Services",
+          greeting: "Hi! 👋 What kind of service are you looking for, and what would a successful outcome look like for your team?",
           prompts: [
             { text: "I need a quote for a 1,500 sq ft office fit-out.", lang: "en" },
-            { text: "Can you help with a villa renovation in Dubai?", lang: "en" },
+            { text: "We need help qualifying inbound leads.", lang: "en" },
             { text: "أحتاج إلى عرض سعر لتجهيز مكتب بمساحة ١٥٠٠ قدم مربع.", lang: "ar" },
-            { text: "أرغب في تجديد فيلا في دبي، هل يمكنكم المساعدة؟", lang: "ar" }
+            { text: "هل يمكنكم متابعة عروض الأسعار تلقائياً؟", lang: "ar" }
           ]
         }
       };
